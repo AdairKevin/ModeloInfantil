@@ -1,14 +1,17 @@
-/* Tablets y escritorio: la invitación queda como hoja centrada sobre un mantel de puntitos */
+/* Tablets y escritorio: el tablero queda como hoja centrada sobre la mesa azul */
 @media (min-width: 768px) {
   body {
-    background-color: var(--papel-2);
-    background-image: radial-gradient(rgba(239, 91, 58, 0.18) 2px, transparent 2.5px);
-    background-size: 26px 26px;
+    background-color: var(--azul);
+    background-image: radial-gradient(rgba(255, 92, 138, 0.45) 1.6px, transparent 1.8px);
+    background-size: 14px 14px;
   }
-  .content {
-    box-shadow: 0 10px 50px rgba(43, 51, 80, 0.18);
-  }
-  .pastel {
-    width: 320px;
+  .tablero {
+    max-width: 460px;
+    margin: 48px auto;
+    overflow: hidden;
+    border: 3px solid var(--tinta);
+    border-radius: 24px;
+    background: var(--papel);
+    box-shadow: 10px 10px 0 var(--tinta);
   }
 }

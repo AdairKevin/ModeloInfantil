@@ -1,7 +1,7 @@
 {
-  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usan la cuenta regresiva y el calendario. sobre.velas es el número de velas del pastel de la entrada. Los íconos del plan de la fiesta pueden ser: globo, pinata, pastel, regalo, juegos. El pase solo aparece si el link trae ?id=CODIGO.",
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usan la cuenta regresiva y el calendario. dado.cara es el número en que cae el dado de la entrada (1 a 6; normalmente la edad). Los dibujos del recorrido pueden ser: globo, juegos, pinata, pastel, regalo. El pase solo aparece si el link trae ?id=CODIGO.",
   "pagina": {
-    "titulo": "¡Mateo cumple 5! · Fiesta de cumpleaños"
+    "titulo": "¡Mateo cumple 5! · El gran juego de Mateo"
   },
   "evento": {
     "inicio": "2027-04-17T15:00",
@@ -9,15 +9,15 @@
     "tituloCalendario": "Cumpleaños de Mateo",
     "lugarCalendario": "Jardín Los Almendros, Calle Fresno 18"
   },
-  "sobre": {
-    "frase": "¡Hoy hay pastel!",
-    "velas": 5,
-    "instruccion": "Toca el pastel para apagar las velas",
-    "deseo": "¡Pide un deseo!",
-    "botonAria": "Apagar las velas y abrir la invitación"
+  "dado": {
+    "titulo": "El gran juego<br>de Mateo",
+    "instruccion": "Toca el dado para tirar",
+    "cara": 5,
+    "resultado": "¡Salió un 5! Avanza a la fiesta",
+    "botonAria": "Tirar el dado y abrir la invitación"
   },
   "portada": {
-    "evento": "Estás invitado a la fiesta de",
+    "etiqueta": "Edición cumpleaños · de 1 a 99 jugadores",
     "nombre": "Mateo",
     "edad": "5",
     "edadTexto": "años",
@@ -26,7 +26,7 @@
     "frase": "Trae ganas de jugar, nosotros ponemos el pastel."
   },
   "musica": {
-    "antetitulo": "Dale play",
+    "etiqueta": "Música del juego",
     "archivo": "./assets/music/cancion.mp3",
     "cancion": "Brinca y aplaude",
     "artista": "Canción original de Mirai",
@@ -34,26 +34,18 @@
     "botonFlotanteAria": "Pausar o reproducir la música"
   },
   "dedicatoria": {
+    "casilla": "1",
+    "titulo": "Cómo empezó el juego",
     "texto": "Hace cinco años llegó a llenarnos la casa de ruido, carritos y risas. Queremos festejarlo con las personas que lo han visto crecer.",
-    "firma": "Con cariño, mamá y papá"
+    "firma": "Mamá y papá"
   },
   "invitacion": {
-    "titulo": "¡Vente a festejar!",
+    "casilla": "2",
+    "titulo": "¡Te toca venir!",
     "texto": "Habrá juegos, piñata, pastel y muchos amigos. Te esperamos con toda la familia.",
     "familia": [
-      {
-        "titulo": "Te invitan sus papás",
-        "nombres": [
-          "Daniela Ríos",
-          "Arturo Medina"
-        ]
-      },
-      {
-        "titulo": "Y su hermana",
-        "nombres": [
-          "Sofi"
-        ]
-      }
+      { "titulo": "Te invitan sus papás", "nombres": "Daniela Ríos y Arturo Medina" },
+      { "titulo": "Y su hermana", "nombres": "Sofi" }
     ],
     "fecha": {
       "dia": "Sábado",
@@ -62,19 +54,21 @@
     }
   },
   "cuentaRegresiva": {
-    "titulo": "Ya nada más faltan",
-    "dias": "noches",
-    "horas": "hrs",
+    "titulo": "Turnos para la fiesta",
+    "dias": "días",
+    "horas": "horas",
     "minutos": "min",
     "segundos": "seg"
   },
   "calendario": {
-    "titulo": "Anótalo en tu calendario",
+    "casilla": "3",
+    "titulo": "La meta",
     "botonGoogle": "Google Calendar",
     "botonIcs": "Apple / Outlook"
   },
   "ubicaciones": {
-    "titulo": "¿Dónde es?",
+    "casilla": "4",
+    "titulo": "¿Dónde es el tablero?",
     "lugares": [
       {
         "titulo": "Jardín Los Almendros",
@@ -86,75 +80,47 @@
     ]
   },
   "cronograma": {
-    "titulo": "El plan de la fiesta",
+    "casilla": "5",
+    "titulo": "El recorrido",
     "actividades": [
-      {
-        "hora": "3:00",
-        "actividad": "Llegada y globos para todos",
-        "icono": "globo"
-      },
-      {
-        "hora": "3:30",
-        "actividad": "Juegos e inflables",
-        "icono": "juegos"
-      },
-      {
-        "hora": "5:00",
-        "actividad": "¡A romper la piñata!",
-        "icono": "pinata"
-      },
-      {
-        "hora": "6:00",
-        "actividad": "Mañanitas y pastel",
-        "icono": "pastel"
-      },
-      {
-        "hora": "6:30",
-        "actividad": "Abrir regalos",
-        "icono": "regalo"
-      }
+      { "hora": "3:00", "actividad": "Llegada y globos para todos", "icono": "globo" },
+      { "hora": "3:30", "actividad": "Juegos e inflables", "icono": "juegos" },
+      { "hora": "5:00", "actividad": "¡A romper la piñata!", "icono": "pinata" },
+      { "hora": "6:00", "actividad": "Mañanitas y pastel", "icono": "pastel" },
+      { "hora": "6:30", "actividad": "Abrir regalos", "icono": "regalo" }
     ]
   },
   "galeria": {
-    "titulo": "Así va creciendo",
+    "casilla": "6",
+    "titulo": "Cartas del jugador",
+    "instruccion": "Toca la carta para ver la siguiente",
+    "boton": "Siguiente carta",
     "fotos": [
-      {
-        "foto": "./assets/img/foto1.webp",
-        "alt": "Mateo riéndose con los brazos arriba",
-        "pie": "¡ya mero!"
-      },
-      {
-        "foto": "./assets/img/foto2.webp",
-        "alt": "Pastel de cumpleaños con velitas",
-        "pie": "el pastel"
-      },
-      {
-        "foto": "./assets/img/foto3.webp",
-        "alt": "Niño con un globo en el jardín",
-        "pie": "globos"
-      }
+      { "foto": "./assets/img/foto1.webp", "alt": "Mateo riéndose con los brazos arriba", "pie": "Poder: risa contagiosa" },
+      { "foto": "./assets/img/foto2.webp", "alt": "Pastel de cumpleaños con velitas", "pie": "Premio: el pastel" },
+      { "foto": "./assets/img/foto3.webp", "alt": "Niño con un globo en el jardín", "pie": "Objeto: globo rojo" }
     ]
   },
-  "vestimenta": {
-    "titulo": "Ven cómodo",
-    "texto": "Es en jardín y hay inflables: ropa para jugar y tenis. Si traes a los niños, un cambio de ropa no está de más."
-  },
-  "regalos": {
-    "titulo": "Regalos",
-    "texto": "Lo más importante es que vengas. Si quieres traerle algo, a Mateo le encantan los carritos y los libros de dinosaurios."
+  "reglas": {
+    "casilla": "7",
+    "titulo": "Reglas del juego",
+    "lista": [
+      { "titulo": "Ven cómodo", "texto": "Es en jardín y hay inflables: ropa para jugar y tenis. Si traes a los niños, un cambio de ropa no está de más." },
+      { "titulo": "Regalos", "texto": "Lo más importante es que vengas. Si quieres traerle algo, a Mateo le encantan los carritos y los libros de dinosaurios." }
+    ]
   },
   "boletos": {
     "evento": "DEMO",
-    "titulo": "Pase a la fiesta",
-    "reservado": "Reservado para"
+    "titulo": "Ficha de jugador",
+    "reservado": "Tiene lugar en el tablero"
   },
   "confirmacion": {
-    "frase": "Para apartar sillas y bolsitas de dulces",
-    "destacado": "¿Nos acompañas?",
-    "titulo": "Confirma tu asistencia",
+    "casilla": "8",
+    "titulo": "¡Me apunto!",
+    "texto": "Anota a tus jugadores para apartar sillas y bolsitas de dulces.",
     "whatsapp": "525500000000",
-    "campoNombre": "Tu nombre",
-    "campoAsistentes": "¿Cuántos vienen? (niños y adultos)",
+    "campoNombre": "Nombre del jugador",
+    "campoAsistentes": "¿Cuántos jugadores vienen? (niños y adultos)",
     "campoMensaje": "Mensaje para Mateo (opcional)",
     "boton": "Confirmar por WhatsApp",
     "mensajeWhatsapp": {

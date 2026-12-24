@@ -2,8 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2f5eff" />
     <title>{{pagina.titulo}}</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="./assets/css/variables.css" />
     <link rel="stylesheet" href="./assets/css/layout.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
@@ -11,130 +13,114 @@
     <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
-  <body translate="no">
-    <!-- Todos los textos se editan en contenido.json; aquí solo van {{variables}} -->
+  <body translate="no" class="cerrado">
+    <!-- Modelo Infantil · "El gran juego de Mateo": la invitación es un juego de mesa impreso en risografía.
+         Sin personajes ni marcas. Todos los textos se editan en contenido.json; aquí solo van {{variables}} -->
     <template id="plantilla">
-      <!-- Íconos dibujados a mano alzada para este modelo (se usan con <use href="#ico-...">) -->
+      <!-- Dibujos propios de Mirai para el recorrido (no son emojis) -->
       <svg class="sprite" aria-hidden="true">
-        <symbol id="ico-globo" viewBox="0 0 48 48"><path d="M24 6c-8 0-13 6-13 13 0 9 8 15 13 15s13-6 13-15c0-7-5-13-13-13zM22 34l2 3 2-3M24 37c0 4-4 5-2 9" /></symbol>
-        <symbol id="ico-pinata" viewBox="0 0 48 48"><path d="M24 4v8M24 12l4 10 10 2-8 6 2 10-8-5-8 5 2-10-8-6 10-2z" /></symbol>
-        <symbol id="ico-pastel" viewBox="0 0 48 48"><path d="M8 42h32M10 42V28h28v14M10 34c4 3 8-3 12 0s8-3 12 0 4 0 4 0M16 28v-6M24 28v-6M32 28v-6M16 18c-1-2 1-4 0-5M24 18c-1-2 1-4 0-5M32 18c-1-2 1-4 0-5" /></symbol>
-        <symbol id="ico-regalo" viewBox="0 0 48 48"><path d="M8 20h32v8H8zM11 28h26v14H11zM24 20v22M24 20c-4-8-12-8-10-2 1 2 6 2 10 2zM24 20c4-8 12-8 10-2-1 2-6 2-10 2z" /></symbol>
-        <symbol id="ico-juegos" viewBox="0 0 48 48"><path d="M10 40l6-24h16l6 24M14 30h20M24 16V6l10 4-10 4" /></symbol>
-        <symbol id="ico-luna" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 28A15 15 0 0 1 30 6z" /></symbol>
-        <symbol id="ico-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></symbol>
-        <symbol id="ico-nota" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v11a3 3 0 1 1-2-2.8V6.3l-8 1.3z" fill="currentColor" stroke="none" /></symbol>
-        <symbol id="ico-subrayado" viewBox="0 0 200 14"><path d="M3 9c30-6 60-6 90-3s70 4 104-2" /></symbol>
+        <symbol id="ico-globo" viewBox="0 0 48 48"><path d="M24 4c8 0 13 6 13 13 0 9-7 16-13 17-6-1-13-8-13-17 0-7 5-13 13-13z" /><path d="M21 34h6l-3 4zM24 38c-3 4 3 6 0 10" fill="none" stroke="currentColor" stroke-width="2" /></symbol>
+        <symbol id="ico-juegos" viewBox="0 0 48 48"><path d="M6 40 24 8l18 32z" /><path d="M16 40c0-6 4-10 8-10s8 4 8 10" fill="var(--papel)" /></symbol>
+        <symbol id="ico-pinata" viewBox="0 0 48 48"><circle cx="24" cy="26" r="11" /><path d="M24 15V6M24 15l-4-9M24 15l4-9M13 26H3M35 26h10M16 34l-6 8M32 34l6 8M16 18 9 11M32 18l7-7" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></symbol>
+        <symbol id="ico-pastel" viewBox="0 0 48 48"><rect x="7" y="24" width="34" height="18" rx="3" /><path d="M7 30c4 4 7 4 11 0s7-4 12 0 7 4 11 0" fill="none" stroke="var(--papel)" stroke-width="3" /><rect x="22" y="12" width="4" height="12" /><path d="M24 4c3 3 3 6 0 7-3-1-3-4 0-7z" /></symbol>
+        <symbol id="ico-regalo" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="24" rx="2" /><rect x="4" y="12" width="40" height="8" rx="2" /><path d="M24 12v30" stroke="var(--papel)" stroke-width="4" /><path d="M24 12c-4-8-12-8-12-3s8 3 12 3zM24 12c4-8 12-8 12-3s-8 3-12 3z" /></symbol>
+        <symbol id="ico-bandera" viewBox="0 0 48 48"><path d="M10 44V4" stroke="currentColor" stroke-width="4" stroke-linecap="round" /><path d="M12 6h28l-7 9 7 9H12z" /></symbol>
+        <symbol id="ico-nota" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v11a3 3 0 1 1-2-2.8V6.3l-8 1.3z" /></symbol>
       </svg>
 
-      <!-- Confeti de papel (lo crea main.js al apagar las velas) -->
-      <div class="confeti" id="confeti" aria-hidden="true"></div>
-
-      <!-- 1. APERTURA: un pastel con velas; al tocarlo se apagan y sale el confeti -->
-      <div class="apertura" id="apertura">
-        <p class="apertura-frase">{{sobre.frase}}</p>
-        <button class="pastel" id="soplar" aria-label="{{sobre.botonAria}}">
-          <svg class="pastel-dibujo" viewBox="0 0 260 170" aria-hidden="true">
-            <ellipse cx="130" cy="160" rx="122" ry="9" class="pastel-plato" />
-            <path class="pastel-piso2" d="M28 92h204v62H28z" />
-            <path class="pastel-betun2" d="M28 92h204v16c-12 10-22-6-34 4s-22-8-34 2-22-6-34 4-22-8-34 2-22-6-34 4-22-6-34-2z" />
-            <path class="pastel-piso1" d="M58 40h144v52H58z" />
-            <path class="pastel-betun1" d="M58 40h144v14c-12 9-20-6-29 2s-20-6-29 2-20-6-29 2-20-6-29 2-20-6-28-2z" />
-            <g class="pastel-chispas"><circle cx="80" cy="72" r="3" /><circle cx="120" cy="80" r="3" /><circle cx="170" cy="70" r="3" /><circle cx="60" cy="130" r="3" /><circle cx="110" cy="138" r="3" /><circle cx="160" cy="128" r="3" /><circle cx="205" cy="136" r="3" /></g>
-            <g class="velas" id="velas" data-velas="{{sobre.velas}}"></g>
-          </svg>
+      <!-- 1. APERTURA: el dado. Al tocarlo rueda y cae en dado.cara -->
+      <div class="mesa" id="mesa">
+        <h1 class="mesa-titulo">{{dado.titulo}}</h1>
+        <button class="dado-boton" id="abrir" aria-label="{{dado.botonAria}}">
+          <span class="dado" id="dado" data-cara="1">
+            <span class="cara c1"><i></i></span>
+            <span class="cara c2"><i></i><i></i></span>
+            <span class="cara c3"><i></i><i></i><i></i></span>
+            <span class="cara c4"><i></i><i></i><i></i><i></i></span>
+            <span class="cara c5"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="cara c6"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="dado-sombra" aria-hidden="true"></span>
         </button>
-        <p class="apertura-instruccion" id="instruccion">{{sobre.instruccion}}</p>
-        <p class="apertura-deseo" id="deseo" aria-live="polite"></p>
+        <p class="mesa-instruccion" id="instruccion">{{dado.instruccion}}</p>
+        <p class="mesa-resultado" id="resultado" aria-live="polite" data-texto="{{dado.resultado}}"></p>
+        <span class="dado-cara-final" id="caraFinal" hidden>{{dado.cara}}</span>
       </div>
 
-      <main class="content hidden" id="invitationContent">
-        <!-- 2. PORTADA: banderines, la edad en grande y la foto con borde ondulado -->
-        <section class="portada">
-          <svg class="banderines" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
-            <path class="banderines-hilo" d="M0 8 Q200 46 400 8" />
-            <path class="b1" d="M14 11l26 4-10 26z" /><path class="b2" d="M58 18l27 3-12 26z" /><path class="b3" d="M104 23l27 2-13 26z" />
-            <path class="b4" d="M150 26l27 1-14 26z" /><path class="b1" d="M196 27h27l-14 26z" /><path class="b2" d="M242 26l27-1-13 26z" />
-            <path class="b3" d="M288 23l27-3-12 27z" /><path class="b4" d="M332 18l27-4-10 26z" /><path class="b1" d="M372 11l24-5-6 26z" />
-          </svg>
-          <p class="portada-evento">{{portada.evento}}</p>
-          <h1>{{portada.nombre}}</h1>
-          <div class="portada-edad">
-            <span class="edad-numero">{{portada.edad}}</span>
-            <span class="edad-texto">{{portada.edadTexto}}</span>
+      <main class="tablero" id="invitationContent">
+        <!-- 2. LA CAJA DEL JUEGO: portada -->
+        <header class="caja">
+          <p class="caja-etiqueta">{{portada.etiqueta}}</p>
+          <div class="caja-foto">
+            <img src="{{portada.foto}}" alt="{{portada.fotoAlt}}" width="1000" height="1250" fetchpriority="high" />
+            <span class="caja-edad" aria-label="{{portada.edad}} {{portada.edadTexto}}"><b>{{portada.edad}}</b>{{portada.edadTexto}}</span>
           </div>
-          <div class="portada-marco">
-            <img class="portada-foto" src="{{portada.foto}}" alt="{{portada.fotoAlt}}" width="1000" height="1250" />
-          </div>
-          <p class="portada-frase">{{portada.frase}}</p>
-        </section>
+          <h2 class="caja-nombre riso">{{portada.nombre}}</h2>
+          <p class="caja-frase">{{portada.frase}}</p>
+        </header>
 
-        <!-- 3. MÚSICA -->
+        <!-- 3. MÚSICA: la ruleta gira mientras suena -->
         {{#musica}}
-        <section class="musica revelar" id="seccionMusica">
-          <button class="musica-boton" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
+        <section class="musica" id="seccionMusica">
+          <button class="ruleta" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
+            <span class="ruleta-disco" aria-hidden="true"></span>
             <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+            <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
           </button>
-          <div class="musica-texto">
-            <p class="musica-antetitulo">{{musica.antetitulo}}</p>
+          <div>
+            <p class="etiqueta">{{musica.etiqueta}}</p>
             <p class="musica-cancion">{{musica.cancion}}</p>
             <p class="musica-artista">{{musica.artista}}</p>
-            <div class="progreso"><div class="progreso-barra" id="progressBar"></div></div>
+            <div class="musica-progreso" aria-hidden="true"><span id="progressBar"></span></div>
           </div>
           <audio id="music" loop preload="none" src="{{musica.archivo}}"></audio>
         </section>
         {{/musica}}
 
-        <!-- 4. DEDICATORIA: recado en hoja de cuaderno -->
+        <!-- 4. CASILLA: la dedicatoria -->
         {{#dedicatoria}}
-        <section class="dedicatoria-seccion revelar">
-          <div class="cuaderno">
-            <p>{{dedicatoria.texto}}</p>
-            <small>{{dedicatoria.firma}}</small>
-          </div>
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{dedicatoria.casilla}}</p>
+          <h2>{{dedicatoria.titulo}}</h2>
+          <p class="texto-grande">{{dedicatoria.texto}}</p>
+          <p class="firma">— {{dedicatoria.firma}}</p>
         </section>
         {{/dedicatoria}}
 
-        <!-- 5. INVITACIÓN -->
+        <!-- 5. CASILLA: la invitación, la fecha y la cuenta regresiva -->
         {{#invitacion}}
-        <section class="invitacion revelar">
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{invitacion.casilla}}</p>
           <h2>{{invitacion.titulo}}</h2>
-          <svg class="subrayado" aria-hidden="true"><use href="#ico-subrayado" /></svg>
-          <p class="invitacion-texto">{{invitacion.texto}}</p>
-          <div class="familia">
+          <p>{{invitacion.texto}}</p>
+          <dl class="familia">
             {{#invitacion.familia}}
-            <div>
-              <p class="familia-titulo">{{titulo}}</p>
-              {{#nombres}}<p class="familia-nombre">{{.}}</p>{{/nombres}}
-            </div>
+            <div><dt>{{titulo}}</dt><dd>{{nombres}}</dd></div>
             {{/invitacion.familia}}
-          </div>
-          <div class="fecha-boleto">
+          </dl>
+          <div class="fecha">
             <span class="fecha-dia">{{invitacion.fecha.dia}}</span>
-            <strong>{{invitacion.fecha.fecha}}</strong>
+            <span class="fecha-grande">{{invitacion.fecha.fecha}}</span>
             <span class="fecha-hora">{{invitacion.fecha.hora}}</span>
           </div>
+          {{#cuentaRegresiva}}
+          <div class="turnos">
+            <p class="etiqueta">{{cuentaRegresiva.titulo}}</p>
+            <div class="turnos-fichas">
+              <div><span class="time_number" id="dias">0</span><small>{{cuentaRegresiva.dias}}</small></div>
+              <div><span class="time_number" id="horas">0</span><small>{{cuentaRegresiva.horas}}</small></div>
+              <div><span class="time_number" id="minutos">0</span><small>{{cuentaRegresiva.minutos}}</small></div>
+              <div><span class="time_number" id="segundos">0</span><small>{{cuentaRegresiva.segundos}}</small></div>
+            </div>
+          </div>
+          {{/cuentaRegresiva}}
         </section>
         {{/invitacion}}
 
-        <!-- 6. CUENTA REGRESIVA: las noches que faltan, como cuentan los niños -->
-        {{#cuentaRegresiva}}
-        <section class="cuenta revelar">
-          <svg class="cuenta-luna" aria-hidden="true"><use href="#ico-luna" /></svg>
-          <p class="cuenta-antes">{{cuentaRegresiva.titulo}}</p>
-          <p class="cuenta-noches"><span class="time_number" id="dias">0</span> <span>{{cuentaRegresiva.dias}}</span></p>
-          <p class="cuenta-chica">
-            <span><b class="time_number" id="horas">0</b> {{cuentaRegresiva.horas}}</span>
-            <span><b class="time_number" id="minutos">0</b> {{cuentaRegresiva.minutos}}</span>
-            <span><b class="time_number" id="segundos">0</b> {{cuentaRegresiva.segundos}}</span>
-          </p>
-        </section>
-        {{/cuentaRegresiva}}
-
-        <!-- 7. CALENDARIO -->
+        <!-- 6. CASILLA: el calendario con la bandera de meta -->
         {{#calendario}}
-        <section class="calendario-seccion revelar">
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{calendario.casilla}}</p>
           <h2>{{calendario.titulo}}</h2>
           <div class="calendario" id="calendario"></div>
           <div class="botones">
@@ -144,15 +130,15 @@
         </section>
         {{/calendario}}
 
-        <!-- 8. UBICACIONES -->
+        <!-- 7. CASILLA: dónde es -->
         {{#ubicaciones}}
-        <section class="lugares revelar">
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{ubicaciones.casilla}}</p>
           <h2>{{ubicaciones.titulo}}</h2>
           {{#ubicaciones.lugares}}
           <div class="lugar">
-            <svg class="lugar-pin" aria-hidden="true"><use href="#ico-pin" /></svg>
-            <h3>{{titulo}}</h3>
             <p class="lugar-hora">{{hora}}</p>
+            <h3>{{titulo}}</h3>
             <p>{{lugar}}</p>
             <a class="boton" href="{{mapa}}" target="_blank" rel="noopener">{{boton}}</a>
           </div>
@@ -160,67 +146,79 @@
         </section>
         {{/ubicaciones}}
 
-        <!-- 9. CRONOGRAMA: el plan de la fiesta, con un dibujo por actividad -->
+        <!-- 8. CASILLA: el recorrido de la fiesta, como un tablero en zigzag -->
         {{#cronograma}}
-        <section class="plan revelar">
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{cronograma.casilla}}</p>
           <h2>{{cronograma.titulo}}</h2>
-          <ol>
+          <ol class="recorrido">
             {{#cronograma.actividades}}
-            <li><svg class="plan-icono" aria-hidden="true"><use href="#ico-{{icono}}" /></svg><span class="plan-hora">{{hora}}</span><span class="plan-nombre">{{actividad}}</span></li>
+            <li>
+              <svg class="recorrido-ico" aria-hidden="true"><use href="#ico-{{icono}}" /></svg>
+              <span class="recorrido-hora">{{hora}}</span>
+              <span class="recorrido-texto">{{actividad}}</span>
+            </li>
             {{/cronograma.actividades}}
+            <li class="recorrido-meta"><svg class="recorrido-ico" aria-hidden="true"><use href="#ico-bandera" /></svg><span class="recorrido-texto">¡Fin!</span></li>
           </ol>
         </section>
         {{/cronograma}}
 
-        <!-- 10. GALERÍA: fotos instantáneas pegadas con cinta -->
+        <!-- 9. CASILLA: las fotos como cartas; al tocar, la de arriba se va al fondo -->
         {{#galeria}}
-        <section class="galeria revelar">
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{galeria.casilla}}</p>
           <h2>{{galeria.titulo}}</h2>
-          <div class="instantaneas">
+          <div class="mazo" id="mazo">
             {{#galeria.fotos}}
-            <figure class="instantanea"><img src="{{foto}}" alt="{{alt}}" width="800" height="800" /><figcaption>{{pie}}</figcaption></figure>
+            <figure class="carta">
+              <span class="carta-num">{{@numero}}</span>
+              <img src="{{foto}}" alt="{{alt}}" width="800" height="800" loading="lazy" />
+              <figcaption>{{pie}}</figcaption>
+            </figure>
             {{/galeria.fotos}}
           </div>
+          <button class="boton boton-claro mazo-boton" id="siguienteCarta" type="button">{{galeria.boton}}</button>
+          <p class="pista">{{galeria.instruccion}}</p>
         </section>
         {{/galeria}}
 
-        <!-- 11. VESTIMENTA Y REGALOS -->
-        <section class="detalles revelar">
-          {{#vestimenta}}
-          <div class="detalle detalle-menta">
-            <h2>{{vestimenta.titulo}}</h2>
-            <p>{{vestimenta.texto}}</p>
-          </div>
-          {{/vestimenta}}
-          {{#regalos}}
-          <div class="detalle detalle-girasol">
-            <svg class="detalle-icono" aria-hidden="true"><use href="#ico-regalo" /></svg>
-            <h2>{{regalos.titulo}}</h2>
-            <p>{{regalos.texto}}</p>
-          </div>
-          {{/regalos}}
+        <!-- 10. CASILLA: reglas del juego (vestimenta y regalos) -->
+        {{#reglas}}
+        <section class="casilla bloque">
+          <p class="ficha-num" aria-hidden="true">{{reglas.casilla}}</p>
+          <h2>{{reglas.titulo}}</h2>
+          <ol class="reglas">
+            {{#reglas.lista}}
+            <li><h3>{{titulo}}</h3><p>{{texto}}</p></li>
+            {{/reglas.lista}}
+          </ol>
         </section>
+        {{/reglas}}
 
-        <!-- PASE (boletos digitales): solo aparece cuando el link trae ?id=CODIGO -->
+        <!-- PASE (boletos digitales): la ficha de jugador; solo aparece cuando el link trae ?id=CODIGO -->
         {{#boletos}}
         <div class="pase" data-boleto="{{boletos.evento}}" hidden>
-          <p class="pase-titulo">{{boletos.titulo}}</p>
-          <p class="pase-reservado">{{boletos.reservado}}</p>
-          <p class="pase-nombre" data-boleto-nombre></p>
-          <p class="pase-lugares" data-boleto-lugares></p>
+          <span class="pase-peon" aria-hidden="true"></span>
+          <div>
+            <p class="pase-titulo">{{boletos.titulo}}</p>
+            <p class="pase-nombre" data-boleto-nombre></p>
+            <p class="pase-reservado">{{boletos.reservado}}</p>
+            <p class="pase-lugares" data-boleto-lugares></p>
+          </div>
         </div>
         {{/boletos}}
 
-        <!-- 12. CONFIRMACIÓN por WhatsApp (el número va en confirmacion.whatsapp) -->
+        <!-- 11. ÚLTIMA CASILLA: confirmación por WhatsApp -->
         {{#confirmacion}}
-        <section class="confirmar revelar" data-confirma-whatsapp>
-          <p class="confirmar-frase">{{confirmacion.frase}}</p>
-          <h2>{{confirmacion.destacado}}</h2>
+        <section class="casilla bloque confirmar" data-confirma-whatsapp>
+          <p class="ficha-num" aria-hidden="true">{{confirmacion.casilla}}</p>
+          <h2>{{confirmacion.titulo}}</h2>
+          <p>{{confirmacion.texto}}</p>
           <form class="rsvp-form">
-            <p class="rsvp-titulo">{{confirmacion.titulo}}</p>
             <label>{{confirmacion.campoNombre}}<input name="nombre" type="text" autocomplete="name" required /></label>
             <label>{{confirmacion.campoAsistentes}}<input name="personas" type="number" min="1" value="1" inputmode="numeric" required /></label>
-            <label>{{confirmacion.campoMensaje}}<textarea name="mensaje" rows="3"></textarea></label>
+            <label>{{confirmacion.campoMensaje}}<textarea name="mensaje" rows="2"></textarea></label>
             <button type="submit" class="boton">{{confirmacion.boton}}</button>
           </form>
         </section>

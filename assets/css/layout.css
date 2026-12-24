@@ -6,64 +6,107 @@
   margin: 0;
   padding: 0;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 body {
   font-family: var(--font-texto);
   font-size: 1.05rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--tinta);
   background: var(--papel);
   overflow-x: hidden;
+}
+body.cerrado {
+  overflow: hidden;
 }
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
-.hidden {
-  display: none;
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .sprite {
-  display: none;
-}
-.content {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  background: var(--papel);
+  position: absolute;
+  width: 0;
+  height: 0;
   overflow: hidden;
 }
-section {
-  padding: 64px 24px;
-  text-align: center;
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
 }
 h1,
 h2,
 h3 {
   font-family: var(--font-titulo);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
-section > h2,
-.detalle h2 {
-  margin-bottom: 14px;
-  font-size: clamp(2rem, 9vw, 2.5rem);
+.etiqueta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Impresión desfasada de risografía: la tinta rosa queda corrida bajo la azul */
+.riso {
+  color: var(--azul);
+  text-shadow: 4px 3px 0 var(--rosa);
+}
+
+/* Botones: fichas planas con sombra dura */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--azul);
+  color: #fff;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.02rem;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--tinta);
+  transition: transform 0.14s var(--ease-salida), box-shadow 0.14s var(--ease-salida), background-color 0.2s ease;
+}
+.boton-claro {
+  background: #fff;
   color: var(--tinta);
 }
-/* Al bajar, cada sección "brinca" un poquito al aparecer (main.js agrega .visible) */
-.revelar {
-  opacity: 0;
-  transform: translateY(24px) scale(0.98);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* Al presionar, la ficha baja hasta su sombra */
+.boton:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 1px 0 var(--tinta);
 }
-.revelar.visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .revelar {
-    opacity: 1;
-    transform: none;
-    transition: none;
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover {
+    background: #2149d9;
   }
+  .boton-claro:hover {
+    background: var(--amarillo);
+  }
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
 }

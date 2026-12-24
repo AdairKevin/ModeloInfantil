@@ -1,7 +1,10 @@
 # Créditos del modelo Infantil
 
-Diseño propio "Fiesta de papel": pastel con velas que se apagan al tocarlo, banderines, confeti,
-hoja de cuaderno y fotos instantáneas. Sin personajes ni marcas. La colección de este modelo la decide el dueño.
+Diseño propio "El gran juego de Mateo": la invitación es un juego de mesa impreso en risografía.
+Se abre tirando un dado que cae en la edad; cada sección es una casilla unida por un camino punteado,
+el plan de la fiesta es un tablero en zigzag y las fotos son cartas que se barajan al tocarlas.
+Sin personajes ni marcas. Dado, ruleta, peón y dibujos del recorrido hechos en código por Mirai (no son emojis).
+La colección de este modelo la decide el dueño.
 
 ## Fotos (de muestra, se cambian por las del cliente)
 Todas con la Licencia de Unsplash (uso gratuito, comercial incluido, sin atribución obligatoria).
@@ -18,4 +21,9 @@ assets/music/cancion.mp3 · "Brinca y aplaude": melodía original, compuesta y s
 (sin muestras ni grabaciones de terceros). Libre de derechos para usarla en las invitaciones de Mirai.
 
 ## Tipografías
-Baloo 2, Nunito y Gochi Hand, de Google Fonts (licencia SIL Open Font).
+Bricolage Grotesque y Space Mono, de Google Fonts (licencia SIL Open Font).
+
+## Referencias de diseño (solo inspiración, nada copiado)
+- Invitación con números grandes: https://www.paperlesspost.com/card/inside-numbers-33346
+- Invitación infantil tipo juego: https://www.minted.com/product/online-kids-birthday-invitations/MIN-03A-OKB/game-time
+- Tarjetas de cumpleaños en risografía (Dribbble): https://dribbble.com/daviderossi

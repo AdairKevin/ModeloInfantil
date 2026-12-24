@@ -1,15 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&family=Gochi+Hand&display=swap");
-/* Paleta "Fiesta de papel": papel crema, tomate, girasol, menta y cielo. Edita aquí colores y tipografías */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&display=swap");
+/* "El gran juego de Mateo": tintas de risografía (azul, rosa fluorescente y amarillo) sobre papel hueso.
+   Edita aquí colores y tipografías */
 :root {
-  --papel: #fff6e9;
-  --papel-2: #fdebd3;
-  --tomate: #ef5b3a;
-  --girasol: #f5b82e;
-  --menta: #3aa68f;
-  --cielo: #7cc4e8;
-  --tinta: #2b3350;
-  --tinta-suave: #5d6480;
-  --font-titulo: "Baloo 2", cursive;
-  --font-texto: "Nunito", sans-serif;
-  --font-mano: "Gochi Hand", cursive;
+  --papel: #f6f1e7;
+  --azul: #2f5eff;
+  --rosa: #ff5c8a;
+  --amarillo: #ffd23f;
+  --menta: #3ec7a5;
+  --tinta: #1c1f3a;
+  --tinta-suave: #4b4f6b;
+  --font-titulo: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --font-texto: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-movimiento: cubic-bezier(0.77, 0, 0.175, 1);
 }
