@@ -146,3 +146,12 @@ document.querySelectorAll(".rsvp-form").forEach((form) => {
     window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, "_blank");
   });
 });
+
+// Nombres largos: si una palabra no cabe en la portada, el título se achica hasta caber
+// shortcut: solo se ajusta al cargar, no al girar el celular; agregar un listener de resize si hiciera falta
+document.fonts.ready.then(() => {
+  document.querySelectorAll("h1").forEach((h) => {
+    let t = parseFloat(getComputedStyle(h).fontSize);
+    while (h.scrollWidth > h.clientWidth + 1 && t > 22) h.style.fontSize = (t -= 2) + "px";
+  });
+});
