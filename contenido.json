@@ -1,124 +1,178 @@
 {
-  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usa la cuenta regresiva.",
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"musica\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usan la cuenta regresiva y el calendario. sobre.velas es el número de velas del pastel de la entrada. Los íconos del plan de la fiesta pueden ser: globo, pinata, pastel, regalo, juegos. El pase solo aparece si el link trae ?id=CODIGO.",
   "pagina": {
-    "titulo": "Modelo Infantil"
+    "titulo": "¡Mateo cumple 5! · Fiesta de cumpleaños"
   },
   "evento": {
-    "inicio": "2027-01-01T16:00"
+    "inicio": "2027-04-17T15:00",
+    "duracionHoras": 5,
+    "tituloCalendario": "Cumpleaños de Mateo",
+    "lugarCalendario": "Jardín Los Almendros, Calle Fresno 18"
   },
   "sobre": {
-    "sello": "★",
-    "instruccion": "Toca el sello para abrir",
-    "botonAria": "Abrir invitación"
+    "frase": "¡Hoy hay pastel!",
+    "velas": 5,
+    "instruccion": "Toca el pastel para apagar las velas",
+    "deseo": "¡Pide un deseo!",
+    "botonAria": "Apagar las velas y abrir la invitación"
   },
   "portada": {
-    "foto": "./assets/img/portada.jpg",
-    "fotoAlt": "Foto principal",
-    "evento": "Mi cumpleaños",
-    "nombre": "Nombre"
+    "evento": "Estás invitado a la fiesta de",
+    "nombre": "Mateo",
+    "edad": "5",
+    "edadTexto": "años",
+    "foto": "./assets/img/portada.webp",
+    "fotoAlt": "Mateo riéndose entre globos con su carrito",
+    "frase": "Trae ganas de jugar, nosotros ponemos el pastel."
   },
   "musica": {
+    "antetitulo": "Dale play",
     "archivo": "./assets/music/cancion.mp3",
-    "cancion": "Nombre de la canción",
-    "artista": "Artista",
-    "botonAria": "Reproducir música"
+    "cancion": "Brinca y aplaude",
+    "artista": "Canción original de Mirai",
+    "botonAria": "Reproducir o pausar la canción",
+    "botonFlotanteAria": "Pausar o reproducir la música"
   },
   "dedicatoria": {
-    "texto": "Mensaje de los papás o anfitriones para los invitados.",
-    "firma": "— Firma"
+    "texto": "Hace cinco años llegó a llenarnos la casa de ruido, carritos y risas. Queremos festejarlo con las personas que lo han visto crecer.",
+    "firma": "Con cariño, mamá y papá"
   },
   "invitacion": {
-    "titulo": "Te invitamos a celebrar",
+    "titulo": "¡Vente a festejar!",
+    "texto": "Habrá juegos, piñata, pastel y muchos amigos. Te esperamos con toda la familia.",
     "familia": [
       {
-        "titulo": "Mis papás",
+        "titulo": "Te invitan sus papás",
         "nombres": [
-          "Nombre mamá",
-          "Nombre papá"
+          "Daniela Ríos",
+          "Arturo Medina"
         ]
       },
       {
-        "titulo": "Mis padrinos",
+        "titulo": "Y su hermana",
         "nombres": [
-          "Nombre padrino/madrina"
+          "Sofi"
         ]
       }
     ],
     "fecha": {
-      "dia": "SÁBADO",
-      "fecha": "01 · ENE · 2027",
-      "hora": "16:00 hrs"
+      "dia": "Sábado",
+      "fecha": "17 de abril",
+      "hora": "3:00 de la tarde"
     }
   },
   "cuentaRegresiva": {
-    "titulo": "Solo faltan",
-    "dias": "Días",
-    "horas": "Horas",
-    "minutos": "Min",
-    "segundos": "Seg"
+    "titulo": "Ya nada más faltan",
+    "dias": "noches",
+    "horas": "hrs",
+    "minutos": "min",
+    "segundos": "seg"
+  },
+  "calendario": {
+    "titulo": "Anótalo en tu calendario",
+    "botonGoogle": "Google Calendar",
+    "botonIcs": "Apple / Outlook"
   },
   "ubicaciones": {
+    "titulo": "¿Dónde es?",
     "lugares": [
       {
-        "titulo": "Ceremonia",
-        "hora": "16:00 hrs",
-        "lugar": "Nombre y dirección del lugar",
-        "mapa": "#",
-        "boton": "Ver ubicación"
+        "titulo": "Jardín Los Almendros",
+        "hora": "3:00 a 8:00 p. m.",
+        "lugar": "Calle Fresno 18, Col. Arboledas. Hay estacionamiento adentro.",
+        "mapa": "https://maps.google.com/?q=Jardin",
+        "boton": "Ver en el mapa"
+      }
+    ]
+  },
+  "cronograma": {
+    "titulo": "El plan de la fiesta",
+    "actividades": [
+      {
+        "hora": "3:00",
+        "actividad": "Llegada y globos para todos",
+        "icono": "globo"
       },
       {
-        "titulo": "Recepción",
-        "hora": "18:00 hrs",
-        "lugar": "Nombre y dirección del lugar",
-        "mapa": "#",
-        "boton": "Ver ubicación"
+        "hora": "3:30",
+        "actividad": "Juegos e inflables",
+        "icono": "juegos"
+      },
+      {
+        "hora": "5:00",
+        "actividad": "¡A romper la piñata!",
+        "icono": "pinata"
+      },
+      {
+        "hora": "6:00",
+        "actividad": "Mañanitas y pastel",
+        "icono": "pastel"
+      },
+      {
+        "hora": "6:30",
+        "actividad": "Abrir regalos",
+        "icono": "regalo"
       }
     ]
   },
   "galeria": {
+    "titulo": "Así va creciendo",
     "fotos": [
       {
-        "foto": "./assets/img/foto1.jpg",
-        "alt": "Foto 1"
+        "foto": "./assets/img/foto1.webp",
+        "alt": "Mateo riéndose con los brazos arriba",
+        "pie": "¡ya mero!"
       },
       {
-        "foto": "./assets/img/foto2.jpg",
-        "alt": "Foto 2"
+        "foto": "./assets/img/foto2.webp",
+        "alt": "Pastel de cumpleaños con velitas",
+        "pie": "el pastel"
       },
       {
-        "foto": "./assets/img/foto3.jpg",
-        "alt": "Foto 3"
+        "foto": "./assets/img/foto3.webp",
+        "alt": "Niño con un globo en el jardín",
+        "pie": "globos"
       }
     ]
   },
   "vestimenta": {
-    "titulo": "Vestimenta",
-    "texto": "Código de vestimenta y colores reservados."
+    "titulo": "Ven cómodo",
+    "texto": "Es en jardín y hay inflables: ropa para jugar y tenis. Si traes a los niños, un cambio de ropa no está de más."
   },
   "regalos": {
-    "titulo": "Mesa de regalos",
-    "texto": "Tu presencia es el mejor regalo."
+    "titulo": "Regalos",
+    "texto": "Lo más importante es que vengas. Si quieres traerle algo, a Mateo le encantan los carritos y los libros de dinosaurios."
+  },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Pase a la fiesta",
+    "reservado": "Reservado para"
   },
   "confirmacion": {
-    "frase": "Los mejores momentos merecen ser compartidos",
-    "destacado": "¡Te esperamos!",
+    "frase": "Para apartar sillas y bolsitas de dulces",
+    "destacado": "¿Nos acompañas?",
     "titulo": "Confirma tu asistencia",
-    "whatsapp": "",
-    "campoNombre": "Nombre completo",
-    "campoAsistentes": "Número de asistentes",
-    "campoMensaje": "Mensaje (opcional)",
+    "whatsapp": "525500000000",
+    "campoNombre": "Tu nombre",
+    "campoAsistentes": "¿Cuántos vienen? (niños y adultos)",
+    "campoMensaje": "Mensaje para Mateo (opcional)",
     "boton": "Confirmar por WhatsApp",
     "mensajeWhatsapp": {
-      "saludo": "¡Hola! Confirmo mi asistencia a mi cumpleaños.",
+      "saludo": "¡Hola! Confirmo que vamos a la fiesta de Mateo.",
       "nombre": "Nombre",
-      "asistentes": "Número de asistentes",
+      "asistentes": "Asistentes",
       "mensaje": "Mensaje"
     }
   },
   "footer": {
-    "texto": "Diseñado por",
-    "marca": "Mirai",
-    "link": "https://www.facebook.com/profile.php?id=61568997140138",
-    "anio": "@2026"
+    "texto": "Invitación diseñada por",
+    "marca": "Mirai Contenido Digital",
+    "frase": "El futuro conecta.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Infantil%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsappTexto": "Quiero una invitación así",
+    "instagram": "https://www.instagram.com/mirai.cdigital/",
+    "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
+    "tiktok": "https://www.tiktok.com/@mirai_contenidodigital",
+    "anio": "© 2026"
   }
 }

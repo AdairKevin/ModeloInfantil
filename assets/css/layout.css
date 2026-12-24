@@ -1,4 +1,4 @@
-/* Mobile first: todo se diseña para 375px; responsive.css amplía en pantallas grandes */
+/* Mobile first (375 px); responsive.css amplía en pantallas grandes */
 *,
 *::before,
 *::after {
@@ -6,39 +6,64 @@
   margin: 0;
   padding: 0;
 }
-
 body {
-  font-family: var(--font-text);
-  color: var(--color-text);
-  background: var(--color-bg);
+  font-family: var(--font-texto);
+  font-size: 1.05rem;
   line-height: 1.6;
+  color: var(--tinta);
+  background: var(--papel);
   overflow-x: hidden;
 }
-
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
-
 .hidden {
   display: none;
 }
-
+.sprite {
+  display: none;
+}
 .content {
+  position: relative;
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
+  background: var(--papel);
+  overflow: hidden;
 }
-
 section {
-  padding: 48px 20px;
+  padding: 64px 24px;
   text-align: center;
 }
-
 h1,
 h2,
 h3 {
-  font-family: var(--font-title);
-  color: var(--color-primary);
-  font-weight: 400;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  line-height: 1.05;
+}
+section > h2,
+.detalle h2 {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  color: var(--tinta);
+}
+/* Al bajar, cada sección "brinca" un poquito al aparecer (main.js agrega .visible) */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

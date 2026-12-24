@@ -1,0 +1,51 @@
+/* PIE DE MIRAI. Este archivo es igual en todas las invitaciones: no se edita.
+   Los textos y links van en footer, dentro de contenido.json. El fondo y el color del texto los pone cada modelo
+   en su propia hoja, junto con --pie-titulo (letra de la frase) y --pie-acento (color de la frase y los links). */
+.pie-mirai {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 24px 36px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+.pie-mirai > * {
+  margin: 0;
+}
+.pie-mirai .pie-logo {
+  display: block;
+  width: 44px;
+  height: auto;
+  margin: 0 auto 14px;
+  opacity: 0.92;
+}
+.pie-mirai .pie-frase {
+  margin: 4px 0 12px;
+  font-family: var(--pie-titulo, inherit);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--pie-acento, inherit);
+}
+.pie-mirai a {
+  display: inline-block;
+  padding: 8px 6px;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.pie-mirai a:hover,
+.pie-mirai a:focus-visible {
+  text-decoration: underline;
+}
+.pie-mirai .pie-whatsapp {
+  color: var(--pie-acento, inherit);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pie-mirai small {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  opacity: 0.75;
+}

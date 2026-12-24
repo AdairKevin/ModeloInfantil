@@ -1,5 +1,63 @@
-/* ===== SOBRE ===== */
-.envelope-screen {
+.boton {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tomate);
+  color: #fff;
+  font: 800 1rem/1 var(--font-titulo);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b83d22;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.boton:hover,
+.boton:focus-visible {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b83d22;
+}
+.boton-claro {
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 4px 0 #d9cbb5;
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+:focus-visible {
+  outline: 3px solid var(--cielo);
+  outline-offset: 3px;
+}
+
+/* ===== CONFETI DE PAPEL ===== */
+.confeti {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  overflow: hidden;
+}
+.papelito {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  background: var(--c);
+  animation: caer var(--d) cubic-bezier(0.3, 0.5, 0.6, 1) forwards;
+}
+@keyframes caer {
+  to {
+    transform: translate(var(--dx), 110vh) rotate(var(--r));
+  }
+}
+
+/* ===== 1. APERTURA: EL PASTEL ===== */
+.apertura {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -7,254 +65,782 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  background: var(--color-bg);
-  transition: opacity 0.8s;
+  gap: 18px;
+  padding: 24px;
+  overflow: hidden;
+  background-color: var(--papel);
+  background-image: radial-gradient(rgba(245, 184, 46, 0.35) 2px, transparent 2.5px);
+  background-size: 22px 22px;
+  text-align: center;
+  transition: opacity 0.8s ease, visibility 0s 0.8s;
 }
-.envelope-screen.fade-out {
+.apertura.fuera {
   opacity: 0;
-  pointer-events: none;
+  visibility: hidden;
 }
-.envelope {
+.apertura-frase {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 11vw, 3rem);
+  line-height: 1;
+  color: var(--tomate);
+  rotate: -3deg;
+}
+.apertura-instruccion {
+  max-width: 240px;
+  font-family: var(--font-mano);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--tinta-suave);
+}
+.apertura-deseo {
+  min-height: 1.2em;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--menta);
+}
+.pastel {
   position: relative;
-  width: 300px;
-  height: 200px;
-  background: var(--color-secondary);
-  border-radius: 6px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-.envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60%;
-  background: var(--color-primary);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform 0.8s;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
-}
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
-}
-.wax-seal {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 70px;
-  height: 70px;
-  border: none;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 1.3rem;
+  width: min(76vw, 300px);
+  padding-top: 24px;
+  border: 0;
+  background: none;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  animation: menear 2.8s ease-in-out infinite;
 }
-.envelope-hint {
-  font-size: 0.9rem;
-  color: var(--color-primary);
+.pastel-dibujo {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.pastel-plato {
+  fill: #e8dcc8;
+}
+.pastel-piso2 {
+  fill: #f6c7b8;
+}
+.pastel-betun2 {
+  fill: #fff;
+}
+.pastel-piso1 {
+  fill: var(--cielo);
+}
+.pastel-betun1 {
+  fill: #fff;
+}
+.pastel-chispas circle:nth-child(3n) {
+  fill: var(--tomate);
+}
+.pastel-chispas circle:nth-child(3n + 1) {
+  fill: var(--girasol);
+}
+.pastel-chispas circle:nth-child(3n + 2) {
+  fill: var(--menta);
+}
+/* Velas: las dibuja main.js dentro del pastel según sobre.velas */
+.vela-cuerpo {
+  stroke: #fff;
+  stroke-width: 0;
+}
+.llama {
+  fill: var(--girasol);
+  stroke: var(--tomate);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: titilar 0.6s ease-in-out infinite alternate;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.humo {
+  fill: rgba(93, 100, 128, 0.4);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vela.apagada .llama {
+  transform: scale(0);
+  opacity: 0;
+  animation: none;
+}
+.vela.apagada .humo {
+  animation: humo 1.2s ease-out forwards;
+}
+@keyframes titilar {
+  from {
+    transform: rotate(-4deg) scaleY(0.92);
+  }
+  to {
+    transform: rotate(4deg) scaleY(1.06);
+  }
+}
+@keyframes humo {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -36px) scale(2.6);
+  }
+}
+@keyframes menear {
+  50% {
+    transform: rotate(-1.5deg);
+  }
 }
 
-/* ===== HOME ===== */
-.section-home {
+/* ===== 2. PORTADA ===== */
+.portada {
+  padding-top: 0;
+  padding-bottom: 40px;
+  background: var(--papel);
+}
+.banderines {
+  display: block;
+  width: calc(100% + 48px);
+  height: 64px;
+  margin: 0 -24px 22px;
+}
+.banderines-hilo {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 1.5;
+}
+.banderines .b1 {
+  fill: var(--tomate);
+}
+.banderines .b2 {
+  fill: var(--girasol);
+}
+.banderines .b3 {
+  fill: var(--menta);
+}
+.banderines .b4 {
+  fill: var(--cielo);
+}
+.portada-evento {
+  font-family: var(--font-mano);
+  font-size: 1.4rem;
+  color: var(--tinta-suave);
+}
+.portada h1 {
+  font-size: clamp(3.6rem, 19vw, 5rem);
+  line-height: 0.95;
+  color: var(--tomate);
+  text-shadow: 3px 3px 0 var(--girasol);
+}
+.portada-edad {
   position: relative;
-  padding: 0;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin: 8px 0 -44px 150px;
+  border-radius: 50%;
+  background: var(--menta);
+  color: #fff;
+  rotate: 10deg;
+  box-shadow: 0 6px 0 #2b7f6d;
 }
-.home-img {
+.edad-numero {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 3.6rem;
+  line-height: 0.8;
+  margin-top: 14px;
+}
+.edad-texto {
+  margin-top: -18px;
+  font-family: var(--font-mano);
+  font-size: 1.2rem;
+}
+/* Foto con borde ondulado, como cortada con tijeras de picos */
+.portada-marco {
+  width: 86%;
+  margin: 0 auto;
+  padding: 10px;
+  background: var(--girasol);
+  -webkit-mask: radial-gradient(14px at 50% 14px, #000 99%, transparent) 50% -7px / 28px 51% repeat-x,
+    radial-gradient(14px at 50% calc(100% - 14px), #000 99%, transparent) 50% calc(100% + 7px) / 28px 51% repeat-x,
+    linear-gradient(#000, #000) 50% 50% / 100% calc(100% - 28px) no-repeat;
+  mask: radial-gradient(14px at 50% 14px, #000 99%, transparent) 50% -7px / 28px 51% repeat-x,
+    radial-gradient(14px at 50% calc(100% - 14px), #000 99%, transparent) 50% calc(100% + 7px) / 28px 51% repeat-x,
+    linear-gradient(#000, #000) 50% 50% / 100% calc(100% - 28px) no-repeat;
+  rotate: -2deg;
+}
+.portada-foto {
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
 }
-.home-title {
-  padding: 24px 20px;
+.portada-frase {
+  max-width: 280px;
+  margin: 22px auto 0;
+  font-family: var(--font-mano);
+  font-size: 1.45rem;
+  line-height: 1.25;
 }
-.home-evento {
-  letter-spacing: 3px;
+
+/* ===== 3. MÚSICA ===== */
+.musica {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 26px 24px;
+  text-align: left;
+}
+.musica-boton {
+  flex: 0 0 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tomate);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b83d22;
+}
+.musica-boton svg {
+  width: 30px;
+  fill: currentColor;
+  grid-area: 1 / 1;
+}
+.musica-boton .icono-pausa,
+.sonando .musica-boton .icono-play {
+  display: none;
+}
+.sonando .musica-boton .icono-pausa {
+  display: block;
+}
+.sonando .musica-boton {
+  animation: latir 0.52s ease-in-out infinite alternate;
+}
+@keyframes latir {
+  to {
+    transform: scale(1.06);
+  }
+}
+.musica-texto {
+  flex: 1;
+}
+.musica-antetitulo {
+  font-family: var(--font-mano);
+  font-size: 1.15rem;
+  color: var(--menta);
+}
+.musica-cancion {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.musica-artista {
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+.progreso {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: var(--papel-2);
+}
+.progreso-barra {
+  width: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--girasol);
+}
+.musica-flotante {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: 16px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tomate);
+  color: #fff;
+  box-shadow: 0 4px 0 #b83d22;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.musica-flotante svg {
+  width: 22px;
+}
+.musica-flotante.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.musica-flotante:not(.sonando) {
+  background: var(--tinta-suave);
+  box-shadow: 0 4px 0 #3e4460;
+}
+
+/* ===== 4. DEDICATORIA: HOJA DE CUADERNO ===== */
+.dedicatoria-seccion {
+  padding-top: 30px;
+}
+.cuaderno {
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 26px 22px 22px 46px;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent 32px, rgba(239, 91, 58, 0.5) 32px 34px, transparent 34px),
+    repeating-linear-gradient(transparent 0 31px, rgba(124, 196, 232, 0.55) 31px 32px);
+  background-position: 0 0, 0 14px;
+  font-family: var(--font-mano);
+  font-size: 1.4rem;
+  line-height: 32px;
+  text-align: left;
+  rotate: 1.5deg;
+  box-shadow: 0 8px 22px rgba(43, 51, 80, 0.12);
+}
+.cuaderno small {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.3rem;
+  color: var(--tomate);
+  text-align: right;
+}
+
+/* ===== 5. INVITACIÓN ===== */
+.invitacion h2 {
+  margin-bottom: 0;
+}
+.subrayado {
+  display: block;
+  width: 190px;
+  height: 14px;
+  margin: 2px auto 18px;
+  fill: none;
+  stroke: var(--girasol);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.invitacion-texto {
+  max-width: 330px;
+  margin: 0 auto 26px;
+}
+.familia {
+  display: grid;
+  gap: 18px;
+}
+.familia-titulo {
+  font-family: var(--font-mano);
+  font-size: 1.2rem;
+  color: var(--menta);
+}
+.familia-nombre {
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.fecha-boleto {
+  display: grid;
+  max-width: 300px;
+  margin: 32px auto 0;
+  padding: 18px 16px;
+  border: 3px dashed var(--tomate);
+  border-radius: 18px;
+  background: #fff;
+}
+.fecha-dia,
+.fecha-hora {
+  font-family: var(--font-mano);
+  font-size: 1.3rem;
+  color: var(--tinta-suave);
+}
+.fecha-boleto strong {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1.05;
+  color: var(--tomate);
+}
+
+/* ===== 6. CUENTA REGRESIVA: NOCHES ===== */
+.cuenta {
+  position: relative;
+  background: var(--tinta);
+  color: #fff;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1.5px);
+  background-size: 60px 60px, 37px 37px;
+  background-position: 0 0, 19px 23px;
+}
+.cuenta-luna {
+  width: 54px;
+  height: 54px;
+  fill: var(--girasol);
+}
+.cuenta-antes {
+  margin-top: 6px;
+  font-family: var(--font-mano);
+  font-size: 1.4rem;
+}
+.cuenta-noches {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  line-height: 1;
+}
+.cuenta-noches .time_number {
+  display: block;
+  font-size: clamp(5rem, 28vw, 7.5rem);
+  line-height: 0.9;
+  color: var(--girasol);
+  font-variant-numeric: tabular-nums;
+}
+.cuenta-noches span:last-child {
+  font-size: 1.8rem;
+}
+.cuenta-chica {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.cuenta-chica b {
+  font-family: var(--font-titulo);
+  font-size: 1.3rem;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 7. CALENDARIO ===== */
+.calendario {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 18px 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--papel-2);
+}
+.cal-mes {
+  margin-bottom: 10px;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--menta);
+}
+.cal-mes::first-letter {
   text-transform: uppercase;
-  font-size: 0.85rem;
 }
-.home-title h1 {
-  font-size: 3rem;
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-grid span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 0.95rem;
+}
+.cal-dia-semana {
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+.cal-evento {
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+}
+.cal-evento::before {
+  /* globito sobre el día de la fiesta */
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+  background: var(--tomate);
+}
+.cal-grid {
+  isolation: isolate;
+}
+
+/* ===== 8. UBICACIONES ===== */
+.lugar {
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 26px 22px;
+  border-radius: 22px;
+  background: var(--cielo);
+  color: var(--tinta);
+}
+.lugar + .lugar {
+  margin-top: 18px;
+}
+.lugar-pin {
+  width: 42px;
+  height: 42px;
+  fill: var(--tomate);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.lugar h3 {
+  font-size: 1.6rem;
+}
+.lugar-hora {
+  font-family: var(--font-mano);
+  font-size: 1.3rem;
+}
+.lugar p {
+  margin-bottom: 14px;
+}
+
+/* ===== 9. PLAN DE LA FIESTA ===== */
+.plan ol {
+  list-style: none;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: left;
+}
+.plan li {
+  display: grid;
+  grid-template-columns: 52px 54px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 2px dotted #e6d6bd;
+}
+.plan-icono {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan li:nth-child(4n + 1) .plan-icono {
+  stroke: var(--tomate);
+}
+.plan li:nth-child(4n + 2) .plan-icono {
+  stroke: var(--menta);
+}
+.plan li:nth-child(4n + 3) .plan-icono {
+  stroke: #d89a12;
+}
+.plan li:nth-child(4n + 4) .plan-icono {
+  stroke: #3d8fbf;
+}
+.plan-hora {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.plan-nombre {
+  font-weight: 700;
+}
+
+/* ===== 10. GALERÍA: INSTANTÁNEAS CON CINTA ===== */
+.instantaneas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 16px;
+  max-width: 380px;
+  margin: 26px auto 0;
+}
+.instantanea {
+  position: relative;
+  padding: 8px 8px 0;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(43, 51, 80, 0.15);
+  rotate: -3deg;
+}
+.instantanea:nth-child(2n) {
+  rotate: 3deg;
+}
+.instantanea:first-child {
+  grid-column: 1 / -1;
+  width: 78%;
+  justify-self: center;
+}
+.instantanea::before {
+  /* cinta adhesiva */
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  margin-left: -35px;
+  background: rgba(245, 184, 46, 0.7);
+  rotate: -4deg;
+}
+.instantanea:nth-child(2n)::before {
+  background: rgba(58, 166, 143, 0.6);
+  rotate: 5deg;
+}
+.instantanea img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.instantanea figcaption {
+  padding: 6px 0 8px;
+  font-family: var(--font-mano);
+  font-size: 1.2rem;
   line-height: 1.1;
 }
 
-/* ===== MÚSICA ===== */
-.music-card {
-  background: var(--color-card);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+/* ===== 11. VESTIMENTA Y REGALOS ===== */
+.detalles {
+  display: grid;
+  gap: 18px;
 }
-.song-title {
-  font-weight: 700;
+.detalle {
+  padding: 28px 22px;
+  border-radius: 22px;
 }
-.artist-name {
-  font-size: 0.85rem;
-  opacity: 0.7;
-}
-.play-button {
-  margin: 12px auto;
-  width: 48px;
-  height: 48px;
-  border: none;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-.progress-container {
-  height: 4px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.progress {
-  width: 0;
-  height: 100%;
-  background: var(--color-accent);
-}
-
-/* ===== PALABRAS ===== */
-.section-palabras p {
-  font-style: italic;
-}
-.section-palabras small {
-  display: block;
-  margin-top: 12px;
-}
-
-/* ===== INFO ===== */
-.section-info h2 {
+.detalle h2 {
+  margin-bottom: 8px;
   font-size: 2rem;
-  margin-bottom: 20px;
 }
-.info-content {
-  margin-bottom: 16px;
-}
-.info-content ul {
-  list-style: none;
-}
-.date-box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 24px;
-  padding: 16px;
-  border: 2px solid var(--color-primary);
-  border-radius: 12px;
-}
-.date-box strong {
-  font-family: var(--font-title);
-  font-size: 1.6rem;
-  color: var(--color-primary);
-}
-
-/* ===== TIMER ===== */
-.date-time {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  list-style: none;
-  margin-top: 16px;
-}
-.date-time li {
-  background: var(--color-card);
-  border-radius: 10px;
-  padding: 10px 0;
-}
-.time_number {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-.time_txt {
-  font-size: 0.75rem;
-}
-
-/* ===== UBICACIONES ===== */
-.section-place {
-  display: grid;
-  gap: 20px;
-}
-.place-card {
-  background: var(--color-card);
-  border-radius: 16px;
-  padding: 24px 20px;
-}
-.place-btn,
-.rsvp-btn {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 30px;
-  background: var(--color-primary);
+.detalle-menta {
+  background: var(--menta);
   color: #fff;
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
+}
+.detalle-menta h2 {
+  color: #fff;
+}
+.detalle-girasol {
+  background: var(--girasol);
+}
+.detalle-icono {
+  width: 50px;
+  height: 50px;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* ===== GALERÍA ===== */
-.section-slider {
-  padding: 0;
+/* ===== PASE ===== */
+.pase {
+  max-width: 330px;
+  margin: 20px auto 0;
+  padding: 22px 20px;
+  border: 3px dashed var(--menta);
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
 }
-.slider-photo {
-  overflow: hidden;
-  transition: height 0.5s;
+.pase-titulo {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--menta);
 }
-.slider-track {
-  display: flex;
-  align-items: flex-start;
-  transition: transform 0.8s ease;
+.pase-reservado {
+  font-family: var(--font-mano);
+  font-size: 1.2rem;
+  color: var(--tinta-suave);
 }
-.slider-track .img {
-  flex: 0 0 100%;
-  width: 100%;
-  height: auto;
+.pase:not([data-estado="listo"]) .pase-reservado {
+  display: none;
+}
+.pase-nombre {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--tomate);
+}
+.pase-lugares {
+  font-weight: 700;
 }
 
-/* ===== INFO ADICIONAL ===== */
-.info-separator {
-  width: 60%;
-  height: 2px;
-  margin: 24px auto;
-  background: var(--color-accent);
+/* ===== 12. CONFIRMACIÓN ===== */
+.confirmar-frase {
+  font-family: var(--font-mano);
+  font-size: 1.3rem;
+  color: var(--tinta-suave);
 }
-
-/* ===== RSVP ===== */
 .rsvp-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
-  padding: 20px;
-  background: var(--color-card);
-  border-radius: 16px;
+  display: grid;
+  gap: 14px;
+  max-width: 340px;
+  margin: 20px auto 0;
+  padding: 24px 20px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--papel-2);
+  text-align: left;
 }
-.rsvp-form input,
-.rsvp-form textarea,
-.rsvp-form .rsvp-btn {
-  width: 100%;
-  font: inherit;
+.rsvp-titulo {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-align: center;
+}
+.rsvp-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 .rsvp-form input,
 .rsvp-form textarea {
-  padding: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
+  padding: 11px 12px;
+  border: 2px solid #e6d6bd;
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+}
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+  border-color: var(--cielo);
+  outline: none;
+}
+.rsvp-form .boton {
+  justify-self: center;
+  margin-top: 6px;
+  background: var(--menta);
+  box-shadow: 0 4px 0 #2b7f6d;
 }
 
-/* ===== FOOTER ===== */
-footer {
-  padding: 20px;
-  text-align: center;
-  font-size: 0.8rem;
+/* Pie de Mirai: el resto está en pie-mirai.css */
+.pie-mirai {
+  margin-top: 30px;
+  padding-bottom: 84px;
+  background: var(--tinta);
+  color: rgba(255, 255, 255, 0.8);
+  --pie-titulo: var(--font-mano);
+  --pie-acento: var(--girasol);
 }
-footer a {
-  color: var(--color-primary);
+.pie-mirai .pie-frase {
+  font-size: 24px;
+}
+
+/* Reducir movimiento: sin meneos, llamas quietas y sin confeti */
+@media (prefers-reduced-motion: reduce) {
+  .pastel,
+  .llama,
+  .vela.apagada .humo,
+  .sonando .musica-boton,
+  .papelito {
+    animation: none;
+  }
+  .papelito {
+    display: none;
+  }
 }
