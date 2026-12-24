@@ -120,6 +120,42 @@
       }
     ]
   },
+  "reto": {
+    "casilla": "8",
+    "titulo": "Casilla sorpresa",
+    "texto": "Tira el dado y descubre tu reto para la fiesta.",
+    "boton": "Toca el dado",
+    "retos": [
+      "Saca 1: canta Las Mañanitas más fuerte que nadie.",
+      "Saca 2: choca las cinco con dos invitados que no conozcas.",
+      "Saca 3: da tres vueltas y camina derechito.",
+      "Saca 4: enséñale a Mateo tu mejor paso de baile.",
+      "Saca 5: cuéntale un chiste a cinco personas.",
+      "Saca 6: ¡comodín! Pide doble rebanada de pastel."
+    ]
+  },
+  "records": {
+    "casilla": "9",
+    "titulo": "Récords de Mateo",
+    "lista": [
+      {
+        "numero": "1826",
+        "que": "días jugando"
+      },
+      {
+        "numero": "212",
+        "que": "globos reventados"
+      },
+      {
+        "numero": "37",
+        "que": "carritos en su colección"
+      },
+      {
+        "numero": "5",
+        "que": "velitas por soplar"
+      }
+    ]
+  },
   "galeria": {
     "casilla": "6",
     "titulo": "Cartas del jugador",
@@ -171,7 +207,7 @@
     "reservado": "Tiene lugar en el tablero"
   },
   "confirmacion": {
-    "casilla": "9",
+    "casilla": "11",
     "titulo": "¡Me apunto!",
     "texto": "Anota a tus jugadores para apartar sillas y bolsitas de dulces.",
     "whatsapp": "525500000000",

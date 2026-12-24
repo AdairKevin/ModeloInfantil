@@ -1,0 +1,107 @@
+/* =====================================================================
+   SECCIONES TEMÁTICAS Y ANIMACIONES (2026-12-24)
+   Secciones exclusivas de este modelo. Los textos están en contenido.json.
+   ===================================================================== */
+:root {
+  --t-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.t-tocar {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.16s var(--t-ease);
+}
+.t-tocar:active {
+  scale: 0.95;
+}
+.t-tocar:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.t-tocar svg {
+  display: block;
+  overflow: visible;
+}
+/* renglón donde aparece la respuesta: aparta su lugar para que nada brinque */
+.t-voz {
+  display: grid;
+  place-content: center;
+  min-height: 4.8em;
+  margin: 14px auto 0;
+  max-width: 21em;
+  text-align: center;
+  text-wrap: balance;
+}
+.t-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* adornos que flotan en la portada */
+/* Los adornos van detrás del texto y de las fotos */
+:has(> .t-ambiente) { isolation: isolate; }
+.t-ambiente {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.t-ambiente span {
+  position: absolute;
+  top: -30px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: 0;
+  animation: t-cae var(--d) linear var(--r) infinite;
+}
+.t-ambiente.sube span {
+  top: auto;
+  bottom: -20px;
+  animation-name: t-sube;
+}
+.t-ambiente.fuera span {
+  animation-play-state: paused;
+}
+@keyframes t-cae {
+  8%, 80% { opacity: var(--o, 0.8); }
+  100% { opacity: 0; transform: translate(var(--v), 105vh) rotate(var(--g)); }
+}
+@keyframes t-sube {
+  12%, 60% { opacity: var(--o, 0.8); }
+  100% { opacity: 0; transform: translate(var(--v), -80vh); }
+}
+
+.t-dado { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 128px; height: 128px; margin: 26px auto 0; padding: 16px !important; border: 3px solid var(--tinta) !important; border-radius: 26px; background: #fff !important; box-shadow: 0 8px 0 var(--tinta); }
+.t-dado i { place-self: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rosa); opacity: 0; }
+.t-dado i:nth-child(1) { grid-area: 1 / 1; } .t-dado i:nth-child(2) { grid-area: 1 / 3; } .t-dado i:nth-child(3) { grid-area: 2 / 1; } .t-dado i:nth-child(4) { grid-area: 2 / 2; } .t-dado i:nth-child(5) { grid-area: 2 / 3; } .t-dado i:nth-child(6) { grid-area: 3 / 1; } .t-dado i:nth-child(7) { grid-area: 3 / 3; }
+.t-dado:is([data-n="1"], [data-n="3"], [data-n="5"]) i:nth-child(4),
+.t-dado:is([data-n="2"], [data-n="3"], [data-n="4"], [data-n="5"], [data-n="6"]) i:is(:nth-child(1), :nth-child(7)),
+.t-dado:is([data-n="4"], [data-n="5"], [data-n="6"]) i:is(:nth-child(2), :nth-child(6)),
+.t-dado[data-n="6"] i:is(:nth-child(3), :nth-child(5)) { opacity: 1; }
+.t-dado.tocado { animation: t-tira 0.8s var(--t-ease); }
+@keyframes t-tira { 30% { transform: translateY(-70px) rotate(200deg); } 65% { transform: translateY(0) rotate(340deg) scale(1.08, 0.9); } 80% { transform: translateY(-14px) rotate(360deg); } 100% { transform: rotate(360deg); } }
+.t-reto .t-voz { font-weight: 800; font-size: 1.2rem; }
+.t-records ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.t-records li { display: grid; padding: 16px 14px; border: 3px solid var(--tinta); border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--tinta); line-height: 1.2; }
+.t-records li:nth-child(1) { background: var(--amarillo); } .t-records li:nth-child(4) { background: var(--menta); }
+.t-records b { font-family: var(--font-titulo); font-weight: 800; font-size: 2.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.caja { position: relative; }
+.t-ambiente span { background: var(--rosa); border-radius: 3px; }
+.t-ambiente span:nth-child(3n) { background: var(--amarillo); border-radius: 50%; }
+.t-ambiente span:nth-child(3n + 1) { background: var(--azul); }
+
+/* Movimiento reducido: todo queda en su lugar, sin desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  [class^="t-"], [class^="t-"] *, [class*=" t-"], [class*=" t-"] * {
+    animation: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+}

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./assets/css/layout.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/tematica.css" />
     <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
@@ -196,6 +197,28 @@
         </section>
         {{/reglas}}
 
+        <!-- CASILLA SORPRESA: exclusiva de este modelo. El dado saca un reto para la fiesta -->
+        {{#reto}}
+        <section class="casilla t-reto bloque">
+          <p class="ficha-num" aria-hidden="true">{{reto.casilla}}</p>
+          <h2>{{reto.titulo}}</h2>
+          <p>{{reto.texto}}</p>
+          <button class="t-tocar t-dado" id="tDado" type="button" data-n="5" aria-label="{{reto.boton}}"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+          <p class="t-voz" id="tReto" aria-live="polite">{{reto.boton}}</p>
+        </section>
+        {{/reto}}
+
+        <!-- MARCADOR: los récords del festejado, exclusivo de este modelo -->
+        {{#records}}
+        <section class="casilla t-records bloque">
+          <p class="ficha-num" aria-hidden="true">{{records.casilla}}</p>
+          <h2>{{records.titulo}}</h2>
+          <ul class="t-lista">
+            {{#records.lista}}<li><b data-cuenta="{{numero}}">{{numero}}</b><span>{{que}}</span></li>{{/records.lista}}
+          </ul>
+        </section>
+        {{/records}}
+
         <!-- 11. CASILLA: Instagram, el hashtag de la fiesta -->
         {{#instagram}}
         <section class="casilla insta bloque">
@@ -255,6 +278,7 @@
       {{#musica}}<button class="musica-flotante" id="musicFloat" aria-label="{{musica.botonFlotanteAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-nota" /></svg></button>{{/musica}}
 
       <script src="./assets/js/main.js"></script>
+      <script src="./assets/js/tematica.js"></script>
       {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
     </template>
 
