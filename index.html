@@ -196,6 +196,17 @@
         </section>
         {{/reglas}}
 
+        <!-- 11. CASILLA: Instagram, el hashtag de la fiesta -->
+        {{#instagram}}
+        <section class="casilla insta bloque">
+          <p class="ficha-num" aria-hidden="true">{{instagram.casilla}}</p>
+          <h2>{{instagram.titulo}}</h2>
+          <p>{{instagram.texto}}</p>
+          <p class="insta-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>{{instagram.hashtag}}</span></p>
+          <a class="boton" href="{{instagram.link}}" target="_blank" rel="noopener">{{instagram.boton}}</a>
+        </section>
+        {{/instagram}}
+
         <!-- PASE (boletos digitales): la ficha de jugador; solo aparece cuando el link trae ?id=CODIGO -->
         {{#boletos}}
         <div class="pase" data-boleto="{{boletos.evento}}" hidden>
@@ -209,7 +220,7 @@
         </div>
         {{/boletos}}
 
-        <!-- 11. ÚLTIMA CASILLA: confirmación por WhatsApp -->
+        <!-- 12. ÚLTIMA CASILLA: confirmación por WhatsApp -->
         {{#confirmacion}}
         <section class="casilla bloque confirmar" data-confirma-whatsapp>
           <p class="ficha-num" aria-hidden="true">{{confirmacion.casilla}}</p>

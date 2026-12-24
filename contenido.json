@@ -44,8 +44,18 @@
     "titulo": "¡Te toca venir!",
     "texto": "Habrá juegos, piñata, pastel y muchos amigos. Te esperamos con toda la familia.",
     "familia": [
-      { "titulo": "Te invitan sus papás", "nombres": "Daniela Ríos y Arturo Medina" },
-      { "titulo": "Y su hermana", "nombres": "Sofi" }
+      {
+        "titulo": "Te invitan sus papás",
+        "nombres": "Daniela Ríos y Arturo Medina"
+      },
+      {
+        "titulo": "Y su hermana",
+        "nombres": "Sofi"
+      },
+      {
+        "titulo": "Y sus padrinos",
+        "nombres": "Laura Ríos y Pablo Medina"
+      }
     ],
     "fecha": {
       "dia": "Sábado",
@@ -83,11 +93,31 @@
     "casilla": "5",
     "titulo": "El recorrido",
     "actividades": [
-      { "hora": "3:00", "actividad": "Llegada y globos para todos", "icono": "globo" },
-      { "hora": "3:30", "actividad": "Juegos e inflables", "icono": "juegos" },
-      { "hora": "5:00", "actividad": "¡A romper la piñata!", "icono": "pinata" },
-      { "hora": "6:00", "actividad": "Mañanitas y pastel", "icono": "pastel" },
-      { "hora": "6:30", "actividad": "Abrir regalos", "icono": "regalo" }
+      {
+        "hora": "3:00",
+        "actividad": "Llegada y globos para todos",
+        "icono": "globo"
+      },
+      {
+        "hora": "3:30",
+        "actividad": "Juegos e inflables",
+        "icono": "juegos"
+      },
+      {
+        "hora": "5:00",
+        "actividad": "¡A romper la piñata!",
+        "icono": "pinata"
+      },
+      {
+        "hora": "6:00",
+        "actividad": "Mañanitas y pastel",
+        "icono": "pastel"
+      },
+      {
+        "hora": "6:30",
+        "actividad": "Abrir regalos",
+        "icono": "regalo"
+      }
     ]
   },
   "galeria": {
@@ -96,18 +126,44 @@
     "instruccion": "Toca la carta para ver la siguiente",
     "boton": "Siguiente carta",
     "fotos": [
-      { "foto": "./assets/img/foto1.webp", "alt": "Mateo riéndose con los brazos arriba", "pie": "Poder: risa contagiosa" },
-      { "foto": "./assets/img/foto2.webp", "alt": "Pastel de cumpleaños con velitas", "pie": "Premio: el pastel" },
-      { "foto": "./assets/img/foto3.webp", "alt": "Niño con un globo en el jardín", "pie": "Objeto: globo rojo" }
+      {
+        "foto": "./assets/img/foto1.webp",
+        "alt": "Mateo riéndose con los brazos arriba",
+        "pie": "Poder: risa contagiosa"
+      },
+      {
+        "foto": "./assets/img/foto2.webp",
+        "alt": "Pastel de cumpleaños con velitas",
+        "pie": "Premio: el pastel"
+      },
+      {
+        "foto": "./assets/img/foto3.webp",
+        "alt": "Niño con un globo en el jardín",
+        "pie": "Objeto: globo rojo"
+      }
     ]
   },
   "reglas": {
     "casilla": "7",
     "titulo": "Reglas del juego",
     "lista": [
-      { "titulo": "Ven cómodo", "texto": "Es en jardín y hay inflables: ropa para jugar y tenis. Si traes a los niños, un cambio de ropa no está de más." },
-      { "titulo": "Regalos", "texto": "Lo más importante es que vengas. Si quieres traerle algo, a Mateo le encantan los carritos y los libros de dinosaurios." }
+      {
+        "titulo": "Ven cómodo",
+        "texto": "Es en jardín y hay inflables: ropa para jugar y tenis. Si traes a los niños, un cambio de ropa no está de más."
+      },
+      {
+        "titulo": "Regalos",
+        "texto": "Lo más importante es que vengas. Si quieres traerle algo, a Mateo le encantan los carritos y los libros de dinosaurios."
+      }
     ]
+  },
+  "instagram": {
+    "casilla": "8",
+    "titulo": "Foto de jugada",
+    "texto": "Sube tus fotos de la fiesta con este hashtag.",
+    "hashtag": "#ElGranJuegoDeMateo",
+    "link": "https://www.instagram.com/",
+    "boton": "Abrir Instagram"
   },
   "boletos": {
     "evento": "DEMO",
@@ -115,7 +171,7 @@
     "reservado": "Tiene lugar en el tablero"
   },
   "confirmacion": {
-    "casilla": "8",
+    "casilla": "9",
     "titulo": "¡Me apunto!",
     "texto": "Anota a tus jugadores para apartar sillas y bolsitas de dulces.",
     "whatsapp": "525500000000",
